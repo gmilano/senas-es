@@ -1,0 +1,16 @@
+{
+  "name": "senas-es",
+  "version": "1.0.0",
+  "description": "VLibras en español — traducción ES→LIBRAS gloss via OpenAI",
+  "type": "module",
+  "scripts": {
+    "start": "node api/server.js",
+    "dev": "node --watch api/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "openai": "^4.85.0",
+    "compression": "^1.7.4",
+    "cors": "^2.8.5"
+  }
+}

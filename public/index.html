@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Señas-ES — VLibras en Español</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f0f4f8; color: #1a202c; }
+
+    .hero {
+      background: linear-gradient(135deg, #1a365d 0%, #2d6a4f 100%);
+      color: white;
+      padding: 60px 24px 40px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; }
+    .hero h1 span { color: #68d391; }
+    .hero p { margin-top: 12px; opacity: 0.85; font-size: 1.1rem; }
+    .badge {
+      display: inline-block; margin-top: 16px;
+      background: rgba(255,255,255,0.15); border-radius: 20px;
+      padding: 6px 16px; font-size: 0.85rem;
+    }
+
+    .container { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+
+    .card {
+      background: white; border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      padding: 32px; margin-bottom: 24px;
+    }
+    .card h2 { font-size: 1.2rem; color: #2d6a4f; margin-bottom: 16px; }
+
+    textarea {
+      width: 100%; height: 120px; border: 2px solid #e2e8f0;
+      border-radius: 10px; padding: 14px; font-size: 1rem;
+      font-family: inherit; resize: vertical;
+      transition: border-color 0.2s;
+    }
+    textarea:focus { outline: none; border-color: #2d6a4f; }
+
+    .btn-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    button {
+      padding: 12px 24px; border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: #2d6a4f; color: white; }
+    .btn-primary:hover { background: #1a4731; transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-secondary { background: #f7fafc; color: #4a5568; border: 2px solid #e2e8f0; }
+    .btn-secondary:hover { background: #edf2f7; }
+
+    .status-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 10px;
+      margin-top: 16px; font-size: 0.9rem;
+    }
+    .status-ok   { background: #f0fff4; color: #276749; border: 1px solid #9ae6b4; }
+    .status-err  { background: #fff5f5; color: #c53030; border: 1px solid #feb2b2; }
+    .status-info { background: #ebf8ff; color: #2b6cb0; border: 1px solid #90cdf4; }
+    .status-bar .icon { font-size: 1.2rem; }
+
+    .gloss-output {
+      font-family: 'Courier New', monospace; font-size: 1.1rem;
+      font-weight: 700; color: #2d6a4f; letter-spacing: 1px;
+      background: #f0fff4; border: 2px solid #9ae6b4;
+      border-radius: 10px; padding: 16px; margin-top: 16px;
+      min-height: 56px; display: none;
+    }
+    .gloss-output.show { display: block; }
+
+    .samples { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .sample-btn {
+      background: white; border: 2px solid #e2e8f0; border-radius: 10px;
+      padding: 12px 16px; font-size: 0.9rem; text-align: left; cursor: pointer;
+      transition: all 0.2s; color: #4a5568; font-weight: 500;
+    }
+    .sample-btn:hover { border-color: #2d6a4f; color: #2d6a4f; background: #f0fff4; }
+
+    .how-it-works {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      text-align: center;
+    }
+    .step { padding: 20px 12px; }
+    .step .icon { font-size: 2rem; margin-bottom: 8px; }
+    .step strong { display: block; margin-bottom: 4px; color: #2d6a4f; }
+    .step p { font-size: 0.85rem; color: #718096; }
+    .arrow { font-size: 1.5rem; color: #cbd5e0; margin: auto; display: flex; align-items: center; }
+
+    .spinner {
+      width: 20px; height: 20px; border: 3px solid #9ae6b4;
+      border-top: 3px solid #2d6a4f; border-radius: 50%;
+      animation: spin 0.8s linear infinite; display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    footer { text-align: center; padding: 32px; color: #a0aec0; font-size: 0.85rem; }
+    footer a { color: #68d391; }
+
+    @media (max-width: 600px) {
+      .how-it-works { grid-template-columns: 1fr; }
+      .arrow { display: none; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <h1>🤟 <span>Señas</span>-ES</h1>
+    <p>VLibras adaptado para español — traducción en tiempo real con IA</p>
+    <div class="badge">Español → OpenAI GPT-4o → Glosa LIBRAS → Avatar 3D</div>
+  </div>
+
+  <div class="container">
+
+    <!-- Traductor principal -->
+    <div class="card">
+      <h2>🖊️ Escribí en español</h2>
+      <textarea id="input-text" placeholder="Escribí cualquier texto en español... Ej: Hola, ¿cómo estás hoy?" autofocus></textarea>
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-translate" onclick="traducir()">
+          🤟 Traducir a Señas
+        </button>
+        <div class="spinner" id="spinner"></div>
+        <button class="btn-secondary" onclick="limpiar()">Limpiar</button>
+      </div>
+      <div id="gloss-output" class="gloss-output"></div>
+      <div id="status-bar" class="status-bar status-info" style="display:none;"></div>
+    </div>
+
+    <!-- Ejemplos rápidos -->
+    <div class="card">
+      <h2>⚡ Ejemplos rápidos</h2>
+      <div class="samples">
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">Hola, ¿cómo estás?</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">Buenos días, mi nombre es Jazmín</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">Quiero un vaso de agua, por favor</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">¿Dónde está el baño?</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">Necesito ayuda</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">Gracias, hasta luego</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">Soy sordo y me comunico con señas</button>
+        <button class="sample-btn" onclick="cargarEjemplo(this.textContent)">El mercado cierra a las seis de la tarde</button>
+      </div>
+    </div>
+
+    <!-- Cómo funciona -->
+    <div class="card">
+      <h2>⚙️ Cómo funciona</h2>
+      <div class="how-it-works">
+        <div class="step">
+          <div class="icon">📝</div>
+          <strong>Texto en español</strong>
+          <p>Escribís cualquier texto en castellano rioplatense o neutro</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <div class="icon">🧠</div>
+          <strong>OpenAI GPT-4o</strong>
+          <p>Convierte el español a glosa LIBRAS con vocabulario en raíz portuguesa</p>
+        </div>
+        <div class="arrow">→</div>
+        <div class="step">
+          <div class="icon">🤟</div>
+          <strong>Avatar VLibras</strong>
+          <p>El avatar 3D de VLibras interpreta la glosa y muestra las señas</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Proyecto derivado de <a href="https://vlibras.gov.br" target="_blank">VLibras</a> (UFPB/RNPI) • Traducción IA por OpenAI GPT-4o</p>
+    <p style="margin-top:6px;">Código fuente: <a href="https://github.com/gmilano/senas-es" target="_blank">github.com/gmilano/senas-es</a></p>
+  </footer>
+
+  <!-- VLibras Widget — cargado desde CDN oficial -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    // ─── Inicializar VLibras ────────────────────────────────────────────────
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+    // ─── Parchear el translator endpoint ni bien el plugin se crea ─────────
+    // VLibras crea window.plugin cuando el usuario abre el widget por primera vez.
+    // Hacemos polling para detectarlo y reemplazar el endpoint.
+    let patchApplied = false;
+    const patchInterval = setInterval(() => {
+      if (window.plugin?.player?.translator && !patchApplied) {
+        window.plugin.player.translator.endpoint = '/translate';
+        patchApplied = true;
+        clearInterval(patchInterval);
+        console.log('[Señas-ES] Translator patched → /translate');
+      }
+    }, 300);
+
+    // ─── Funciones del traductor ────────────────────────────────────────────
+    const inputText    = document.getElementById('input-text');
+    const btnTranslate = document.getElementById('btn-translate');
+    const spinner      = document.getElementById('spinner');
+    const glossOutput  = document.getElementById('gloss-output');
+    const statusBar    = document.getElementById('status-bar');
+
+    async function traducir() {
+      const text = inputText.value.trim();
+      if (!text) return;
+
+      btnTranslate.disabled = true;
+      spinner.style.display = 'block';
+      glossOutput.classList.remove('show');
+      statusBar.style.display = 'none';
+
+      try {
+        // 1. Llamar a nuestro API para obtener la glosa LIBRAS
+        const res = await fetch('/translate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const gloss = await res.text();
+
+        // 2. Mostrar la glosa generada
+        glossOutput.textContent = gloss;
+        glossOutput.classList.add('show');
+
+        // 3. Abrir el widget si no está abierto
+        const accessBtn = document.querySelector('[vw-access-button]');
+        if (accessBtn && !accessBtn.classList.contains('active')) {
+          accessBtn.click();
+        }
+
+        // 4. Esperar que el player cargue y reproducir
+        await waitForPlayer();
+        window.plugin.player.play(gloss, { fromTranslation: true });
+
+        mostrarStatus('ok', `🤟 Señas en reproducción: "${gloss.slice(0,40)}${gloss.length>40?'...':''}"`);
+
+      } catch (err) {
+        mostrarStatus('err', `❌ Error: ${err.message}`);
+      } finally {
+        btnTranslate.disabled = false;
+        spinner.style.display = 'none';
+      }
+    }
+
+    function waitForPlayer(timeout = 10000) {
+      return new Promise((resolve, reject) => {
+        const start = Date.now();
+        const check = setInterval(() => {
+          if (window.plugin?.player?.loaded) {
+            clearInterval(check);
+            resolve();
+          } else if (Date.now() - start > timeout) {
+            clearInterval(check);
+            reject(new Error('El player VLibras tardó demasiado en cargar'));
+          }
+        }, 200);
+      });
+    }
+
+    function mostrarStatus(type, msg) {
+      statusBar.className = `status-bar status-${type}`;
+      statusBar.innerHTML = `<span class="icon">${type==='ok'?'✅':type==='err'?'❌':'ℹ️'}</span> ${msg}`;
+      statusBar.style.display = 'flex';
+    }
+
+    function cargarEjemplo(text) {
+      inputText.value = text;
+      inputText.focus();
+    }
+
+    function limpiar() {
+      inputText.value = '';
+      glossOutput.classList.remove('show');
+      statusBar.style.display = 'none';
+      inputText.focus();
+    }
+
+    // Enter para traducir (Shift+Enter = nueva línea)
+    inputText.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        traducir();
+      }
+    });
+  </script>
+
+</body>
+</html>
